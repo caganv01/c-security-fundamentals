@@ -1,0 +1,26 @@
+# Build outputs
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.pdb
+/build/
+/bin/
+/out/
+/dist/
+a.out
+
+# Local test and debug artifacts
+*.core
+core.*
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
