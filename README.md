@@ -1,39 +1,68 @@
 # C Security Fundamentals
 
-A personal, ongoing learning repository for C programming, systems programming and security fundamentals.
+A continuous learning repository for C programming, systems programming, binary analysis, and cybersecurity fundamentals.
 
-The goal is to understand how software, memory, operating systems, network protocols and executable files work at a low level, through small exercises and documented experiments. This is a learning archive, not a production-ready security toolkit.
+This archive grows through exercises, technical notes, and small experiments. Its purpose is to build an understanding of memory, operating systems, networking, and executable formats, and to make that learning process visible over time.
 
-## Learning modules
+**Status:** In progress. Existing exercises are early learning work; their presence does not imply mastery or production readiness.
 
-| Module | Current content | Status |
+## Current modules
+
+| Module | Existing work | Status |
 | --- | --- | --- |
-| [01 — C Fundamentals](01-c-fundamentals/) | Console input, variables, conditions, random values | In progress |
-| [05 — Network Programming](05-network-programming/) | HTTP status codes and simulated port checks | Introductory exercises |
-| [06 — Binary Analysis](06-binary-analysis/) | PE-related data structures, DOS header and PE offset | In progress |
+| [01 — C Fundamentals](01-c-fundamentals/) | Console input, variables, conditions, loops, random values | In progress |
+| [05 — Network Programming](05-network-programming/) | HTTP status classification and simulated port checks | Introductory exercises; no socket communication yet |
+| [06 — Binary Analysis](06-binary-analysis/) | PE-like structures, DOS header reading, PE header offset | In progress; known issues documented |
 
-See [ROADMAP.md](ROADMAP.md) for planned modules. New modules will be added as they are studied rather than published as empty directories.
+The numbering follows the full [learning roadmap](ROADMAP.md). New modules are created when study begins, so gaps in the current numbering are intentional.
 
-## Repository conventions
+## How this archive grows
 
-- Each module has a README describing its scope, exercises and limitations.
-- Add `notes.md` for technical learning notes, `examples/` for demonstrations, `exercises/` for practice and `labs/` for documented experiments as needed.
-- Repository navigation is in English; detailed learning notes may be in Turkish. Existing exercise text is preserved.
-- Source files are versioned; locally compiled binaries are excluded.
-- Record what was implemented, observed and verified. Planned work is not presented as completed.
+When a C or systems concept is unclear during a larger project, study it here: explain it, write a small example, solve an exercise, and record the result. AI can help explain or review work; generated code alone is not evidence that a topic has been learned.
 
-## Building an exercise
+Each module uses this structure as content becomes available:
 
-Install a C compiler such as GCC or Clang. Each current exercise is a standalone program. For example, from the repository root:
+| Path | Purpose |
+| --- | --- |
+| `README.md` | Scope, exercise index, current limitations, next steps |
+| `notes.md` | Technical learning notes in Turkish |
+| `examples/` | Small demonstrations of a concept |
+| `exercises/` | Practice problems and personal solutions |
+| `labs/` | Documented security or systems experiments |
 
-```sh
-gcc -std=c11 -Wall -Wextra 01-c-fundamentals/exercises/ip-data.c -o ip-data.exe
+Use the Turkish [learning note template](LEARNING-NOTE-TEMPLATE.md) when writing notes. Create only the files and directories needed for actual work; do not add empty placeholders or invented progress.
+
+## Language and source conventions
+
+- READMEs, roadmap, and repository navigation: English.
+- Technical learning notes: Turkish.
+- New code, identifiers, comments, and console messages: English.
+- Existing source files are preserved as learning history, including their original language and known mistakes. Translate and improve them during a documented review.
+- Commit source code and relevant documentation; keep generated binaries and build directories local.
+- Record what was implemented and verified, along with unresolved questions. Mark a roadmap item complete only after explaining and testing it.
+
+## Build an exercise
+
+Each current exercise is a standalone C program. With GCC installed, run these commands from the repository root.
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o build/ip-data.exe
+.\build\ip-data.exe
 ```
 
-Run the resulting executable with `./ip-data.exe` (or `.\ip-data.exe` in PowerShell). On Unix-like systems the output may instead be named `ip-data`.
+POSIX shell:
 
-These are early learning exercises; not all have been tested or validated. See the module READMEs for known limitations. Only use security experiments on systems and files you own or are authorized to examine.
+```sh
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o build/ip-data
+./build/ip-data
+```
 
-## Status
+Review the module README before compiling another exercise. Known source issues remain to be studied and corrected; there is no claim that all exercises build cleanly or pass runtime checks.
 
-Actively maintained as a personal learning archive when new topics are studied. No production security guarantees are provided.
+## License
+
+A license has not been selected yet. No open-source license is granted by this repository at present.

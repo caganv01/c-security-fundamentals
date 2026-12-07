@@ -1,40 +1,50 @@
 # Learning Roadmap
 
-This roadmap records study goals, not claims of mastery. Check an item only after the concept has been explained, practiced and verified.
+This roadmap records study goals, not claims of mastery. Existing exercises show where work has started. Create a module directory only when there is real content to add.
 
-| Module | Study topics | Status |
+## Modules
+
+| Directory | Study topics | Current status |
 | --- | --- | --- |
-| 01 — C Fundamentals | Types, control flow, functions, arrays, input validation | In progress |
-| 02 — Pointers and Memory | Addresses, pointers, stack, heap, allocation, lifetime | Planned |
-| 03 — Data Structures | Structs, unions, linked lists, ownership | Planned |
-| 04 — File Operations | Text and binary I/O, offsets, magic bytes, error handling | Planned |
-| 05 — Network Programming | TCP/UDP, sockets, HTTP, byte order | Introductory exercises only |
-| 06 — Binary Analysis | PE/ELF, headers, sections, bounds checking | In progress |
-| 07 — System Programming | Processes, threads, system calls, permissions | Planned |
-| 08 — Memory Security | Bounds, memory corruption, mitigations, safe local labs | Planned |
-| 09 — Cryptography | Hashes, encryption, signatures, trusted libraries | Planned |
-| 10 — Mini Projects | Small documented tools integrating studied concepts | Planned |
+| [01-c-fundamentals](01-c-fundamentals/) | Types, variables, control flow, functions, arrays, input validation | In progress |
+| `02-pointers-and-memory` | Addresses, pointers, stack, heap, malloc/free, lifetime | Planned |
+| `03-data-structures` | Structs, unions, linked lists, ownership | Planned |
+| `04-file-operations` | Text and binary I/O, file offsets, magic bytes, error handling | Planned |
+| [05-network-programming](05-network-programming/) | Sockets, TCP, UDP, HTTP, byte order | Introductory simulations only |
+| [06-binary-analysis](06-binary-analysis/) | PE and ELF formats, headers, sections, bounds checking | Early PE exercises |
+| `07-system-programming` | Processes, threads, system calls, operating system internals | Planned |
+| `08-memory-security` | Buffer bounds, memory corruption, mitigations, local labs | Planned |
+| `09-cryptography` | Hashes, encryption, signatures, established libraries | Planned |
+| `10-mini-projects` | Small security tools applying studied concepts | Planned |
 
 ## Study workflow
 
-1. Explain the concept and its underlying mechanism in your own words.
-2. Write or review a minimal example.
-3. Compile with warnings enabled and test normal and invalid inputs.
-4. Document the result, limitations, references and remaining questions.
-5. Revisit the exercise without relying on generated answers.
+1. Identify the concept that needs explanation.
+2. Explain its mechanism in your own words using Turkish notes.
+3. Write or review a minimal example with English code and comments.
+4. Solve a related exercise and compile with warnings enabled.
+5. Test normal inputs, boundary cases, and invalid inputs as appropriate.
+6. Record observations, limitations, references, and remaining questions.
+7. Revisit the exercise independently before marking the topic complete.
 
-For each topic, use the following note structure where appropriate:
+Use [LEARNING-NOTE-TEMPLATE.md](LEARNING-NOTE-TEMPLATE.md) as a starting point for a module's `notes.md`. Add `examples/`, `exercises/`, and `labs/` only when they contain work.
 
-- Core concept
-- Technical mechanism
-- Practice
-- Critical points
-- Interview questions
-- Self-test
+## Immediate review
 
-## Next steps
+- [ ] Review the current C exercises: explain each variable, branch, and loop.
+- [ ] Check input conversion results and document invalid-input behavior.
+- [ ] Translate existing identifiers, comments, and console messages into English while reviewing the code.
+- [ ] Review the random seed placement in `port-status.c`.
+- [ ] Correct the argument check in `pe_analyzer.c` (`argc` instead of `argv`) and test missing arguments, missing files, short files, and MZ/non-MZ inputs.
+- [ ] Review the `entryPoint` output format in `pe-info.c` against its `uint32_t` type.
+- [ ] Save actual compiler commands, results, and explanations in the relevant learning notes.
 
-- [ ] Review input validation and compiler warnings in the introductory exercises.
-- [ ] Study pointers and memory lifetime.
-- [ ] Correct the PE analyzer argument check (`argc` instead of `argv`) and test it with valid and invalid local files.
-- [ ] Implement and test a small local TCP client after studying sockets.
+## Following milestones
+
+- [ ] Study pointers and memory lifetime before extending the binary parser.
+- [ ] Practice binary file offsets and size validation before reading further PE fields.
+- [ ] Validate the PE signature and header bounds before adding section parsing.
+- [ ] Study sockets, then implement and test a local TCP client/server exercise.
+- [ ] Build a small documented tool using concepts already studied.
+
+No milestone is marked complete solely because generated code or documentation exists.
