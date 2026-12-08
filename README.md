@@ -1,51 +1,27 @@
 # C Security Fundamentals
 
-A continuous learning repository for C programming, systems programming, binary analysis, and cybersecurity fundamentals.
+[Türkçe](#turkce) · [English](#english)
 
-This archive grows through exercises, technical notes, and small experiments. Its purpose is to build an understanding of memory, operating systems, networking, and executable formats, and to make that learning process visible over time.
+<a id="turkce"></a>
+## Türkçe
 
-**Status:** In progress. Existing exercises are early learning work; their presence does not imply mastery or production readiness.
+C öğrenirken yazdığım alıştırmalar ve küçük uygulamalar. Temel dil konularını ağ ve ikili dosya örnekleriyle çalışıyorum.
 
-## Current modules
+### Konular
 
-| Module | Existing work | Status |
-| --- | --- | --- |
-| [01 — C Fundamentals](01-c-fundamentals/) | Console input, variables, conditions, loops, random values | In progress |
-| [05 — Network Programming](05-network-programming/) | HTTP status classification and simulated port checks | Introductory exercises; no socket communication yet |
-| [06 — Binary Analysis](06-binary-analysis/) | PE-like structures, DOS header reading, PE header offset | In progress; known issues documented |
-
-The numbering follows the full [learning roadmap](ROADMAP.md). New modules are created when study begins, so gaps in the current numbering are intentional.
-
-## How this archive grows
-
-When a C or systems concept is unclear during a larger project, study it here: explain it, write a small example, solve an exercise, and record the result. AI can help explain or review work; generated code alone is not evidence that a topic has been learned.
-
-Each module uses this structure as content becomes available:
-
-| Path | Purpose |
+| Bölüm | İçerik |
 | --- | --- |
-| `README.md` | Scope, exercise index, current limitations, next steps |
-| `notes.md` | Technical learning notes in Turkish |
-| `examples/` | Small demonstrations of a concept |
-| `exercises/` | Practice problems and personal solutions |
-| `labs/` | Documented security or systems experiments |
+| [C temelleri](01-c-fundamentals/) | Değişkenler, kullanıcı girdisi, koşullar ve döngüler |
+| [Ağ programlama](05-network-programming/) | HTTP durum kodları ve port simülasyonları |
+| [İkili dosya analizi](06-binary-analysis/) | Struct kullanımı, DOS başlığı ve PE başlık konumu |
 
-Use the Turkish [learning note template](LEARNING-NOTE-TEMPLATE.md) when writing notes. Create only the files and directories needed for actual work; do not add empty placeholders or invented progress.
+Her bölümün README'sinde alıştırmalar ve ilgili açıklamalar bulunur. Bölüm numaraları [öğrenme yol haritasını](ROADMAP.md) takip eder. Ayrıca bir [Türkçe not şablonu](LEARNING-NOTE-TEMPLATE.md) bulunur.
 
-## Language and source conventions
+### Derleme ve çalıştırma
 
-- READMEs, roadmap, and repository navigation: English.
-- Technical learning notes: Turkish.
-- New code, identifiers, comments, and console messages: English.
-- Existing source files are preserved as learning history, including their original language and known mistakes. Translate and improve them during a documented review.
-- Commit source code and relevant documentation; keep generated binaries and build directories local.
-- Record what was implemented and verified, along with unresolved questions. Mark a roadmap item complete only after explaining and testing it.
+[GCC](https://gcc.gnu.org/) kurulu olmalı. Her C dosyası ayrı bir programdır. Repo kökünden bir alıştırmayı çalıştırmak için:
 
-## Build an exercise
-
-Each current exercise is a standalone C program. With GCC installed, run these commands from the repository root.
-
-PowerShell:
+**Windows / PowerShell**
 
 ```powershell
 New-Item -ItemType Directory -Force build | Out-Null
@@ -53,7 +29,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o b
 .\build\ip-data.exe
 ```
 
-POSIX shell:
+**Linux / macOS**
 
 ```sh
 mkdir -p build
@@ -61,8 +37,38 @@ gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o b
 ./build/ip-data
 ```
 
-Review the module README before compiling another exercise. Known source issues remain to be studied and corrected; there is no claim that all exercises build cleanly or pass runtime checks.
+---
 
-## License
+## English
 
-A license has not been selected yet. No open-source license is granted by this repository at present.
+C exercises and small programs from my learning journey. I practice the fundamentals through introductory networking and binary-file examples.
+
+### Topics
+
+| Module | Content |
+| --- | --- |
+| [C fundamentals](01-c-fundamentals/) | Variables, console input, conditions, and loops |
+| [Network programming](05-network-programming/) | HTTP status codes and port simulations |
+| [Binary analysis](06-binary-analysis/) | Structs, the DOS header, and the PE header offset |
+
+Each module's README lists its exercises and explanations. Module numbers follow the [learning roadmap](ROADMAP.md). A [Turkish note template](LEARNING-NOTE-TEMPLATE.md) is also included.
+
+### Build and run
+
+Install [GCC](https://gcc.gnu.org/). Each C file is a standalone program. From the repository root, build and run an exercise:
+
+**Windows / PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o build/ip-data.exe
+.\build\ip-data.exe
+```
+
+**Linux / macOS**
+
+```sh
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Wpedantic 01-c-fundamentals/exercises/ip-data.c -o build/ip-data
+./build/ip-data
+```
